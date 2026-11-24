@@ -1,6 +1,9 @@
 import React, { useEffect, useState} from 'react';
 import {Summaries} from "./Summaries";
 import {useQuery} from "../../../dataManagement/api";
+import BiocacheApi from "../../../dataManagement/biocache";
+
+const biocacheApi = new BiocacheApi();
 
 export function Summary({
   event,
@@ -11,6 +14,10 @@ export function Summary({
   ...props
 }) {
   const [showAll, setShowAll] = useState(false);
+  /**
+   * GBIFClassification has been removed from ALA pipeline, we need to use the Biocache API to get the taxonomic coverage
+   */
+  const[taxonomicCoverage, setTaxonomicCoverage] = useState(null);
   const { data, error, loading, load } = useQuery(FACET_BREAKDOWN, { lazyLoad: true });
 
   useEffect(() => {
@@ -71,19 +78,55 @@ export function Summary({
     }
   }, [event]);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    if (typeof event !== 'undefined' && typeof event.datasetKey !== 'undefined') {
+      biocacheApi.collectTaxonomicCoverage({
+        datasetKey: event.datasetKey,
+        eventID: event.eventID
+      })
+        .then(coverage => {
+          if (!cancelled) setTaxonomicCoverage(coverage);
+        })
+        .catch(() => {
+          if (!cancelled) setTaxonomicCoverage(null);
+        });
+    } else {
+      setTaxonomicCoverage(null);
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [event]);
+
   if (loading || !data) {
     return <h3 style={{ paddingLeft: '10px' }}>Loading summary information...</h3>;
   }
+
+  const summaryData = taxonomicCoverage ? {
+    ...data,
+    results: {
+      ...data.results,
+      occurrenceFacet: {
+        ...data.results?.occurrenceFacet,
+        ...taxonomicCoverage
+      }
+    }
+  } : data;
 
   return <Summaries event={event}
                     setActiveEvent={setActiveEvent}
                     addToSearch={addToSearch}
                     addEventTypeToSearch={addEventTypeToSearch}
-                    data={data}
+                    data={summaryData}
                     showAll={showAll}
                     setTab={setTab}
   />
 };
+
+
 
 const FACET_BREAKDOWN = `
 query list($predicate1: Predicate, $predicate2: Predicate, $measurementDetailPredicate: Predicate, $offset: Int, $limit: Int){

@@ -1,0 +1,66 @@
+import env from '../../../.env.json';
+const TAXONOMIC_RANKS = ['kingdom', 'phylum', 'class', 'order', 'family', 'genus', 'species'];
+
+class BiocacheApi {
+  constructor({ baseUrl } = {}) {
+    this.baseUrl = (baseUrl || env?.BIOCACHE_SERVICE_URL || 'https://biocache-ws.ala.org.au/ws').replace(/\/$/, '');
+  }
+
+  /**
+   * Returns a promise that resolves to an object with taxonomic coverage for the given event and dataset,
+   * Formatted as:
+   *  [
+   *    "kingdom": [
+   *      {
+   *        "count": 1,
+   *         "key": "Animalia"
+   *       }
+   *     ],
+   *     "phylum": [
+   *        {
+   *          "count": 4,
+   *          "key": "Chordata"
+   *         }
+   *      ],
+   *      "order": [
+   *         {
+   *            "count": 3,
+   *            "key": "Diprotodontia"
+   *          }
+   *      ]
+   *   ]
+   * @param eventID
+   * @param datasetKey
+   * @returns {Promise<{}|*>}
+   */
+  async collectTaxonomicCoverage({ datasetKey, eventID = undefined } = {} ) {
+    const facetsParam = TAXONOMIC_RANKS.map(rank => `facets=${encodeURIComponent(rank)}`).join('&');
+    let url = `${this.baseUrl}/occurrences/facets?fq=dataResourceUid:${encodeURIComponent(datasetKey)}&${facetsParam}&pageSize=0&facet=on&flimit=-1`;
+
+    if ( eventID) {
+      url = `${url}&fq=eventID:${encodeURIComponent(eventID)}`;
+    }
+
+    const response = await fetch(url, { method: 'GET' });
+    if (!response.ok) {
+      throw new Error(`Biocache taxonomic coverage request failed: ${response.status}`);
+    }
+
+    const payload = await response.json();
+    if (!Array.isArray(payload)) return {};
+
+    return payload.reduce((coverage, facet) => {
+      const rank = (facet.fieldName || facet.field || facet.name || '').toLowerCase();
+      if (!TAXONOMIC_RANKS.includes(rank)) return coverage;
+
+      const values = facet.fieldResult || facet.values || facet.results || [];
+      coverage[rank] = values.map(value => ({
+        key: value.label || value.key || value.name,
+        count: value.count ?? value.value ?? 0
+      })).filter(value => value.key);
+      return coverage;
+    }, {});
+  }
+}
+
+export default BiocacheApi;

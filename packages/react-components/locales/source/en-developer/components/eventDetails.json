@@ -32,7 +32,7 @@
     "taxon": "Taxon",
     "location": "Location",
     "organism": "Organism",
-    "materialSample": "MaterialSample",
+    "materialSample": "Material Sample",
     "geologicalContext": "Geological context",
     "measurementsOrFacts": "Measurements",
     "images": "Images",

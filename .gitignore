@@ -30,3 +30,5 @@ packages/react-components/dist/lib/gbif-react-components.js.map
 
 # agents
 .claude/
+/packages/react-components/dist
+/.run
