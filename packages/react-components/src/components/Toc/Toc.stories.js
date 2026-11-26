@@ -58,9 +58,7 @@ const offsetTop = number('Offset top', 50);
 
 
 
-Default.story = {
-  name: "Toc",
-};
+Default.storyName = "Toc";
 
 const sideBar = ({ ...props }) => css`
   flex: 0 0 250px;

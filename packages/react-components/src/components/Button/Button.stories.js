@@ -26,9 +26,7 @@ export const Default = () => <Button
   {text('Text', 'Basis of record')}
 </Button>;
 
-Default.story = {
-  name: 'Button',
-};
+Default.storyName = 'Button';
 
 export const Link = () => <Button
   href="/test"
@@ -46,18 +44,14 @@ export const Long = () => <Button style={{ maxWidth: 200 }}
   {text('Text', 'Width set to 200px but have a very loooong button text. We have to either truncate or wrap.')}
 </Button>;
 
-Long.story = {
-  name: 'Button with long text',
-};
+Long.storyName = 'Button with long text';
 
 export const Group = () => <ButtonGroup>
   <Button appearance="primary" truncate>First option</Button>
   <Button appearance="primaryOutline">Second option</Button>
 </ButtonGroup>;
 
-Group.story = {
-  name: 'Button group',
-};
+Group.storyName = 'Button group';
 
 export const Filter = () => <div style={{ width: 250 }}>
   <FilterButton isActive={boolean("isActive", true)} isNegated={boolean("isNegated", true)}>
@@ -65,9 +59,7 @@ export const Filter = () => <div style={{ width: 250 }}>
   </FilterButton>
 </div>;
 
-Filter.story = {
-  name: 'Filter button',
-};
+Filter.storyName = 'Filter button';
 
 export const Dropdown = () => <DocsWrapper>
   <DropdownButton
@@ -109,7 +101,5 @@ export const Dropdown = () => <DocsWrapper>
   </DropdownButton>
 </DocsWrapper>;
 
-Filter.story = {
-  name: 'Filter button',
-};
+Filter.storyName = 'Filter button';
 

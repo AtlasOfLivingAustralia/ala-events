@@ -23,7 +23,7 @@ function SitesTableSkeleton() {
           <div className="sidebar">
             <div className="sidebar-grid">
             {Array.from({ length: 40 }).map((_, index) => (
-                <ul>
+                <ul key={`sidebar-${index}`}>
                   <li style={{width: '70%'}}>
                     <Skeleton width="random" />
                   </li>
@@ -33,7 +33,7 @@ function SitesTableSkeleton() {
           </div>
           <div className="main-grid" style={{width: '65%'}}>
               {Array.from({ length: 40 }).map((_, index) => (
-                  <Skeleton width="100%" style={{ marginTop: '3px'}} />
+                  <Skeleton key={`main-${index}`} width="100%" style={{ marginTop: '3px'}} />
               ))}
           </div>
       </div>

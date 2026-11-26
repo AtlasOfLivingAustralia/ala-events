@@ -22,6 +22,4 @@ export const Example = () => {
   );
 }
 
-Example.story = {
-  name: 'Menu',
-};
+Example.storyName = 'Menu';

@@ -28,6 +28,4 @@ export const Example = () => {
   </FilterState>
 };
 
-Example.story = {
-  name: 'State',
-};
+Example.storyName = 'State';

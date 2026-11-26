@@ -14,9 +14,7 @@ export const Example = () => <div style={{margin: 24}}>
   <GbifLogoIcon style={{margin: 24}}/>
 </div>;
 
-Example.story = {
-  name: 'Icons',
-};
+Example.storyName = 'Icons';
 
 
 // // OPTIONS

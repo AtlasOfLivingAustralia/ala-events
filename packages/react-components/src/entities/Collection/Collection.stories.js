@@ -37,9 +37,7 @@ export const Example = () => <Router initialEntries={[`/`]}>
   </QueryParamProvider>
 </Router>;
 
-Example.story = {
-  name: 'Collection page',
-};
+Example.storyName = 'Collection page';
 
 export const StandaloneExample = () => {
   return <Standalone id="dceb8d52-094c-4c2c-8960-75e0097c6861" siteConfig={siteConfig}></Standalone>

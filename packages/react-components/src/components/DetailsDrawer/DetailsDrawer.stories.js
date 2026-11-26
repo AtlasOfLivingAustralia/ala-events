@@ -23,9 +23,7 @@ export const Example = () => {
   </Router>
 };
 
-Example.story = {
-  name: 'DetailsDrawer',
-};
+Example.storyName = 'DetailsDrawer';
 
 
 // // OPTIONS

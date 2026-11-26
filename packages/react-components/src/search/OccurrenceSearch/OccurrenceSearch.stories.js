@@ -202,9 +202,7 @@ export const Example = () => <Router initialEntries={[`/occurrence/search?`]}>
   </QueryParamProvider>
 </Router>;
 
-Example.story = {
-  name: 'OccurrenceSearch',
-};
+Example.storyName = 'OccurrenceSearch';
 
 export const StandaloneExample = () => <Standalone siteConfig={{
   routes: {

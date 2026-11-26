@@ -94,9 +94,7 @@ export const Example = () => <Router initialEntries={[`/dataset/search`]}>
 </Router>
 
 
-Example.story = {
-  name: 'Dataset search',
-};
+Example.storyName = 'Dataset search';
 
 export const StandaloneExample = () => <Standalone siteConfig={{
   routes: {

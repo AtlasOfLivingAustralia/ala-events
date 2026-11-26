@@ -14,6 +14,4 @@ const predicate = {
 
 export const Example = () => <Dashboard predicate={predicate} charts={['iucn', 'synonyms', 'month']} />
 
-Example.story = {
-  name: 'Dashboard',
-};
+Example.storyName = 'Dashboard';

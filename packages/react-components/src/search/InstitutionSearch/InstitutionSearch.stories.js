@@ -66,9 +66,9 @@ const filters = {
         filterHandle: 'elevation',
         id2labelHandle: 'elevation',
         translations: {
-          count: 'filter.elevation.count', // translation path to display names with counts. e.g. "3 scientific names"
-          name: 'filter.elevation.name',// translation path to a title for the popover and the button
-          description: 'filter.elevation.description', // translation path for the filter description
+          count: 'filters.elevation.count', // translation path to display names with counts. e.g. "3 scientific names"
+          name: 'filters.elevation.name',// translation path to a title for the popover and the button
+          description: 'filters.elevation.description', // translation path for the filter description
         }
       },
       specific: {
@@ -96,9 +96,7 @@ export const Example = () => <Router initialEntries={[`/institution/search`]}>
   </QueryParamProvider>
 </Router>
 
-Example.story = {
-  name: 'Institution search',
-};
+Example.storyName = 'Institution search';
 
 export const StandaloneExample = () => <Standalone siteConfig={{
   ...siteConfig,

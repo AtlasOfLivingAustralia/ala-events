@@ -70,6 +70,4 @@ export const Example = () => <Router initialEntries={[`/`]}>
   </DocsWrapper>
 </Router>;
 
-Example.story = {
-  name: 'Nav bar',
-};
+Example.storyName = 'Nav bar';

@@ -1,4 +1,3 @@
-import hash from 'object-hash';
 import axios from 'axios';
 import { QueryError } from './QueryError';
 import Queue from "queue-promise";
@@ -6,50 +5,25 @@ import Queue from "queue-promise";
 const queues = {};
 
 let CancelToken = axios.CancelToken;
-const maxGETLength = 1000;
 
 function query(query, { variables, client }, { name: queueName, concurrent = 1, interval = 0 } = {}) {
   const graphqlEndpoint = client?.endpoint;
-  const headers = client?.headers;
-  const queryId = hash(query);
-  const queryParams = { queryId, strict: true };
-  const variablesTooLongForGET = variables && encodeURIComponent(JSON.stringify(variables)).length > maxGETLength;
-  // this is a bit silly. why serialize and then hash the object. would be cheaper to simply hash the serialized
-  if (variablesTooLongForGET) {
-    queryParams.variablesId = hash(JSON.parse(JSON.stringify(variables))); // it feels insane having to stringify and then parse again, but the  hash function cannot handle when multiple parts ot object reference the same object. E.g. no reuse. See https://github.com/puleos/object-hash/issues/78
-  } else {
-    queryParams.variables = JSON.stringify(variables);
-  }
-
+  const headers = {
+    'Apollo-Require-Preflight': 'true',
+    ...(client?.headers || {})
+  };
   let cancel;
   return {
-    promise: new Promise((resolve, reject) => {
+    promise: new Promise((resolve) => {
       const cancelToken = new CancelToken(function executor(c) { cancel = c; });
-      const startRequest = () => axios.get(graphqlEndpoint, {
-        params: queryParams,
+      const startRequest = () => axios.post(graphqlEndpoint, { query, variables }, {
         headers,
         cancelToken
       })
         .then(response => resolve(formatResponse(response.data)))
         .catch(error => {
-          const unknownQueryId = error?.response?.data?.unknownQueryId;
-          const unknownVariablesId = error?.response?.data?.unknownVariablesId;
           if (axios.isCancel(error)) {
             resolve(canceledResponse(error.message));
-          } else if (unknownQueryId || unknownVariablesId) {
-            axios.post(graphqlEndpoint, { query, variables },
-              {
-                headers,
-                cancelToken: new CancelToken(function executor(c) { cancel = c; })
-              })
-              .then(response => resolve(formatResponse(response.data)))
-              .catch(innerError => {
-                if (axios.isCancel(innerError)) {
-                  resolve(canceledResponse(innerError.message));
-                } else {
-                  resolve(netWorkErrorResponse(innerError));
-                }
-              })
           } else {
             resolve(netWorkErrorResponse(error));
           }

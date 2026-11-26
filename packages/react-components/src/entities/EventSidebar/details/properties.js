@@ -25,8 +25,16 @@ export function EnumFacetListInline({getEnum, ...props}) {
   const { value } = props.term;
   if (value && value.length > 1) {
     return <Field {...props}>
-      {value.map((facet, i) => <>{i > 0 && ' ● '}<FormattedMessage key={i} id={getEnum(facet.key)} defaultMessage={facet.key} /><span> ({facet.count.toLocaleString()})</span></>)}
-    </Field>;
+      {value.map((facet, i) => (
+          <React.Fragment key={facet.key}>
+            {i > 0 && ' ● '}
+            <FormattedMessage
+                id={getEnum(facet.key)}
+                defaultMessage={facet.key}
+            />
+            <span> ({facet.count.toLocaleString()})</span>
+          </React.Fragment>
+      ))}</Field>;
   } else if (value && value.length == 1) {
     return <Field {...props}>
       <FormattedMessage id={getEnum(value[0].key)} defaultMessage={value[0].key} /> ({value[0].count.toLocaleString()})

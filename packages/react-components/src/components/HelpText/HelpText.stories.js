@@ -24,9 +24,7 @@ export const Example = () => {
   </DocsWrapper>;
 }
 
-Example.story = {
-  name: 'HelpText',
-};
+Example.storyName = 'HelpText';
 
 
 // // OPTIONS

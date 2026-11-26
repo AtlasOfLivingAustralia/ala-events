@@ -113,9 +113,7 @@ export const Example = () => <Router initialEntries={[`/event/search`]}>
 </Router>
 
 
-Example.story = {
-  name: 'Event search',
-};
+Example.storyName = 'Event search';
 
 export const StandaloneExample = () => <Standalone 
   siteConfig={{

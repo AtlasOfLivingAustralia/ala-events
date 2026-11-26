@@ -39,6 +39,4 @@ export const Example = () => <div style={{background: '#fff', width: 700, fontSi
   <MockGroups />
 </div>;
 
-Example.story = {
-  name: 'Occurrence std view',
-};
+Example.storyName = 'Occurrence std view';

@@ -22,9 +22,7 @@ export const Example = () => <>
   <StyledProse source={readme}></StyledProse>
 </>;
 
-Example.story = {
-  name: 'Tooltip',
-};
+Example.storyName = 'Tooltip';
 
 export const TooltipAsHook = () => {
   const tooltip = Tooltip.useTooltipState();

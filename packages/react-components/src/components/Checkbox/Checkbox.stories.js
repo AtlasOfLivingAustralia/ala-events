@@ -8,6 +8,4 @@ export default {
 
 export const Example = () => <Checkbox style={{margin: 100}}/>
 
-Example.story = {
-  name: 'Checkbox',
-};
+Example.storyName = 'Checkbox';

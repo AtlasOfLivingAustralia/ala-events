@@ -27,9 +27,7 @@ export const Example = () => <Router initialEntries={[`/`]}>
   </div>
 </Router>;
 
-Example.story = {
-  name: 'Occurrence sidebar',
-};
+Example.storyName = 'Occurrence sidebar';
 
 
 // // OPTIONS

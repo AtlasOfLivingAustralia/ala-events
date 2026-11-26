@@ -39,6 +39,4 @@ export const Example = () => {
   </div>
 };
 
-Example.story = {
-  name: 'Filter',
-};
+Example.storyName = 'Filter';

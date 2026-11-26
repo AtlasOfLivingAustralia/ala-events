@@ -33,12 +33,25 @@ class BiocacheApi {
    * @param datasetKey
    * @returns {Promise<{}|*>}
    */
-  async collectTaxonomicCoverage({ datasetKey, eventID = undefined } = {} ) {
+  async collectTaxonomicCoverage({ eventType, datasetKey, eventID = undefined } = {} ) {
     const facetsParam = TAXONOMIC_RANKS.map(rank => `facets=${encodeURIComponent(rank)}`).join('&');
     let url = `${this.baseUrl}/occurrences/facets?fq=dataResourceUid:${encodeURIComponent(datasetKey)}&${facetsParam}&pageSize=0&facet=on&flimit=-1`;
 
-    if ( eventID) {
-      url = `${url}&fq=eventID:${encodeURIComponent(eventID)}`;
+    if ( eventType && eventID) {
+      switch (eventType) {
+        case 'Survey':
+          url = `${url}&fq=surveyID:${encodeURIComponent(eventID)}`;
+          break;
+
+          case 'Deployment':
+        case 'Trigger':
+        case 'Event':
+          url = `${url}&fq=eventID:${encodeURIComponent(eventID)}`;
+          break;
+
+        default:
+          break;
+      }
     }
 
     const response = await fetch(url, { method: 'GET' });

@@ -66,11 +66,13 @@ export function EventOccurrence({ eventID, datasetKey }) {
                 <DataTable {...{first, prev, next, size, from, total, loading}}
                            style={{flex: "1 1 auto", display: 'flex', flexDirection: 'column'}}>
                     <thead>
-                    <th>Family</th>
-                    <th>Scientific name</th>
-                    <th>Basis of record</th>
-                    <th>Occurrence status</th>
-                    <th></th>
+                    <tr>
+                        <th>Family</th>
+                        <th>Scientific name</th>
+                        <th>Basis of record</th>
+                        <th>Occurrence status</th>
+                        <th></th>
+                    </tr>
                     </thead>
                     <TBody rowCount={size} columnCount={5} loading={loading}>
                         {data?.occurrences?.results?.map(x => <tr key={x.key}>

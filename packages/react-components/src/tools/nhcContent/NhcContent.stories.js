@@ -8,6 +8,4 @@ export default {
 
 export const Example = () => <NhcContent />
 
-Example.story = {
-  name: 'NHC Content Curation',
-};
+Example.storyName = 'NHC Content Curation';

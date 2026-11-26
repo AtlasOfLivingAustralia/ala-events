@@ -18,7 +18,7 @@ import {GraphQLContextProvider} from "../src/dataManagement/api/GraphQLContext";
 
 const availableLocales = env.LOCALES || ['en-developer'];
 const locales = availableLocales.map(x => {
-  if (x === 'en-developer') return 'en-DK';
+  if (x === 'en-developer') return 'en-GB';
   if (x === 'en-pseudo') return 'en-ZZ';
   return x;
 });

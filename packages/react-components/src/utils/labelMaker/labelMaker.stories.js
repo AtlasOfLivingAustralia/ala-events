@@ -77,9 +77,7 @@ const ExampleNested = () => {
   </>
 }
 
-Example.story = {
-  name: 'Label maker',
-};
+Example.storyName = 'Label maker';
 
 export default {
   title: 'Utils/LabelMaker',

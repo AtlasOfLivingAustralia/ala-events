@@ -16,14 +16,10 @@ export const Circular_Loader = () => <div style={{ height: '2rem', width: '2rem'
   <CircularLoader active={boolean("active", true)} />
 </div>
 
-Example.story = {
-  name: 'Stripe Loader',
-};
+Example.storyName = 'Stripe Loader';
 
 export const Example2 = () => <div style={{padding: 20, background: 'white'}}>
   <EllipsisLoader active={boolean("active", true)} error={boolean("error", false)}/>
 </div>
 
-Example2.story = {
-  name: 'EllipsisLoader',
-};
+Example2.storyName = 'EllipsisLoader';

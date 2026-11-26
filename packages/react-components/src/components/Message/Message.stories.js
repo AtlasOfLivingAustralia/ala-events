@@ -32,9 +32,7 @@ export const Example = () => <DocsWrapper>
   </div>
 </DocsWrapper>;
 
-Example.story = {
-  name: 'Message',
-};
+Example.storyName = 'Message';
 
 
 // // OPTIONS

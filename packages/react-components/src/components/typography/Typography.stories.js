@@ -9,6 +9,4 @@ export default {
 
 export const Example = () => <Prose style={{background: 'white', padding: 100}}><Markdown source={Readme} /></Prose>;
 
-Example.story = {
-  name: 'Typography',
-};
+Example.storyName = 'Typography';

@@ -92,9 +92,7 @@ export const Example = () => <Router initialEntries={[`/literature/search`]}>
 </Router>
 
 
-Example.story = {
-  name: 'Literature search',
-};
+Example.storyName = 'Literature search';
 
 export const StandaloneExample = () => <Standalone siteConfig={{
   routes: {

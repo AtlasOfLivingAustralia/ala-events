@@ -30,9 +30,7 @@ export const Example = () => {
   </>
 };
 
-Example.story = {
-  name: 'GadmClassification',
-};
+Example.storyName = 'GadmClassification';
 
 
 // // OPTIONS

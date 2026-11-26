@@ -17,6 +17,4 @@ export const Example = () => <div>
   <StyledProse source={readme}></StyledProse>
 </div>;
 
-Example.story = {
-  name: 'AltmetricDonut',
-};
+Example.storyName = 'AltmetricDonut';

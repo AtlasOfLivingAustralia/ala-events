@@ -26,9 +26,7 @@ export const ColumnLayout = () => <div style={{ border: '1px solid #888' }}>
   </Row>
 </div>
 
-ColumnLayout.story = {
-  name: 'Flex layout',
-};
+ColumnLayout.storyName = 'Flex layout';
 
 
 const wrapOptions = {
@@ -48,6 +46,4 @@ export const ControlledLayout = () => <div style={{ border: '1px solid #888' }}>
   </Row>
 </div>
 
-ControlledLayout.story = {
-  name: 'Controlled layout',
-};
+ControlledLayout.storyName = 'Controlled layout';

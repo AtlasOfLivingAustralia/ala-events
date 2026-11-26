@@ -18,6 +18,4 @@ export const Example = () => <div style={{ height: '200vh' }}>
   <StyledProse source={readme}></StyledProse>
 </div>
 
-Example.story = {
-  name: 'GlobalNav',
-};
+Example.storyName = 'GlobalNav';

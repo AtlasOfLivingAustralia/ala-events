@@ -78,11 +78,16 @@ export function Summary({
     }
   }, [event]);
 
+  /*
+   Shared by Event and Survey.
+   */
   useEffect(() => {
     let cancelled = false;
 
     if (typeof event !== 'undefined' && typeof event.datasetKey !== 'undefined') {
+      const eventType = event.eventType?.concept || 'Event';
       biocacheApi.collectTaxonomicCoverage({
+        eventType: eventType,
         datasetKey: event.datasetKey,
         eventID: event.eventID
       })

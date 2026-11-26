@@ -17,9 +17,7 @@ export const Example = () => <DocsWrapper>
   {/* <StyledProse source={readme}></StyledProse> */}
 </DocsWrapper>;
 
-Example.story = {
-  name: 'JazzIcon',
-};
+Example.storyName = 'JazzIcon';
 
 
 // // OPTIONS
