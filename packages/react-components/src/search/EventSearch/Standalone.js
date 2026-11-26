@@ -20,7 +20,7 @@ function Standalone(props) {
     <Switch>
       <Route
         path={path}
-        render={(routeProps) => (
+        render={({ staticContext, ...routeProps }) => (
           <EventSearch
             pageLayout
             config={props?.siteConfig?.event}

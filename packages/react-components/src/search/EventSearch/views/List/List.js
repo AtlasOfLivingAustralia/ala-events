@@ -302,7 +302,7 @@ function Dataset({ datasetKey, datasetTitle, count, occurrenceCount, extensions,
           <div style={{ marginBottom: '10px'}}><MdAccountTree style={{fontSize: '12px'}} /> Data extensions</div>
           <div>
             <Tags style={{fontSize: '18px'}}>
-              { extensions.map(x => <><Tag key={x} type="light" outline={true}>{getLastPartOfURL(x)}</Tag><br/></>) }
+              { extensions.map(x => <React.Fragment key={x}><Tag type="light" outline={true}>{getLastPartOfURL(x)}</Tag><br/></React.Fragment>) }
             </Tags>
           </div>
         </div>

@@ -11,6 +11,7 @@ PACKAGES=(
   "es2vt"
   "es-api"
   "graphql-api"
+  "translations"
 )
 
 mkdir -p "$RUN_DIR" "$LOG_DIR"
@@ -43,7 +44,7 @@ kill_port_if_busy() {
   done <<< "$pids"
 }
 
-for port in 4000 4001 4002; do
+for port in 4000 4001 4002 5002; do
   kill_port_if_busy "$port"
 done
 
@@ -53,6 +54,10 @@ start_one() {
   local log_file="$LOG_DIR/$package_name.log"
   local run_script="start"
 
+  if [[ "$package_name" == "translations" ]]; then
+    package_dir="$ROOT_DIR/packages/react-components"
+  fi
+
   if [[ ! -d "$package_dir" ]]; then
     echo "Missing package directory: $package_dir"
     exit 1
@@ -60,6 +65,8 @@ start_one() {
 
   if [[ "$package_name" == "graphql-api" ]]; then
     run_script="develop"
+  elif [[ "$package_name" == "translations" ]]; then
+    run_script="serve-translations"
   fi
 
   (
@@ -72,6 +79,9 @@ start_one() {
       exit 1
     fi
     cd "$package_dir"
+    if [[ "$package_name" == "translations" ]]; then
+      npm run build-translations
+    fi
     npm run "$run_script"
   ) >"$log_file" 2>&1 &
 
