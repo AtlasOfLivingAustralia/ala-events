@@ -33,7 +33,12 @@ export function config2label(name, config = {}, apiContext, localeContext) {
     }
     case 'GQL': {
       const fetchFunction = ({ id }) => apiContext
-        .get(apiContext.gql.endpoint, { params: { query: config.query, variables: { id } } })
+        .get(apiContext.gql.endpoint, {
+          params: {
+            query: config.query,
+            variables: JSON.stringify({ id })
+          }
+        })
         .promise
         .then(res => res.data)
         .then(config.transform || (x => x));
