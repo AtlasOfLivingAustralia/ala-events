@@ -2,6 +2,9 @@ import React, {useContext, useEffect, useState} from 'react';
 import ThemeContext from '../../../style/themes/ThemeContext';
 import {useQuery} from "../../../dataManagement/api";
 import {Summaries} from "./Summaries";
+import BiocacheApi from "../../../dataManagement/biocache";
+
+const biocacheApi = new BiocacheApi();
 
 export function Summary({
   locationID,
@@ -10,12 +13,16 @@ export function Summary({
   ...props
 }) {
   const theme = useContext(ThemeContext);
+  /**
+   * GBIFClassification has been removed from ALA pipeline, we need to use the Biocache API to get the taxonomic coverage
+   **/
+  const[taxonomicCoverage, setTaxonomicCoverage] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const { data, error, loading, load } = useQuery(FACET_BREAKDOWN, { lazyLoad: true });
 
   useEffect(() => {
     if (typeof locationID !== 'undefined') {
-      
+
       const singlePredicate = {
           key:  "locationID", type: "equals", value: locationID
       }
@@ -46,11 +53,48 @@ export function Summary({
 
       load({ keepDataWhileLoading: true, variables: { predicate, size: 0, from: 0 } });
     }
-  }, [locationID]);
+  }, [locationID, year, month]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    if (typeof locationID !== 'undefined') {
+      biocacheApi.collectTaxonomicCoverageForLocationID({
+        locationID,
+        year,
+        month: month > 0 ? month : undefined
+      })
+        .then(coverage => {
+          if (!cancelled) setTaxonomicCoverage(coverage);
+        })
+        .catch(() => {
+          if (!cancelled) setTaxonomicCoverage(null);
+        });
+    } else {
+      setTaxonomicCoverage(null);
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [locationID, year, month]);
+
+  const summaryData = data && taxonomicCoverage ? {
+    ...data,
+    results: {
+      ...data.results,
+      occurrenceFacet: {
+        ...data.results?.occurrenceFacet,
+        ...taxonomicCoverage
+      }
+    }
+  } : data;
+
+
   if (loading || !data) {
     return <h2>Loading summary information for site...</h2>;
   }
-  return <Summaries data={data} showAll={showAll}  />
+  return <Summaries data={summaryData} showAll={showAll}  />
 };
 
 const FACET_BREAKDOWN = `
