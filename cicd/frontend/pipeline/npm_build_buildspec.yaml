@@ -22,7 +22,7 @@ phases:
         --arg graph_api "https://graphql-$WS_SUB_DOMAIN.$HOSTED_ZONE/graphql" \
         --arg event_tile_api "https://es2vt-$WS_SUB_DOMAIN.$HOSTED_ZONE" \
         --arg search_url "$BIOCACHE_SEARCH_URL" \
-        --arg search_url "$BIOCACHE_SERVICE_URL" \
+        --arg biocache_service_url "$BIOCACHE_SERVICE_URL" \
         --arg namematching_ws_url "$NAMEMATCHING_WS_URL" \
         '
         .TRANSLATIONS = $translations |
@@ -31,6 +31,7 @@ phases:
         .GRAPH_API = $graph_api |
         .EVENT_TILE_API = $event_tile_api |
         .EVENT_SEARCH_URL = $search_url |
+        .BIOCACHE_SERVICE_URL = $biocache_service_url |
         .NAME_MATCHING_WS_URL = $namematching_ws_url
         ' packages/react-components/.env.json > tmp.json && mv tmp.json packages/react-components/.env.json
       - cat packages/react-components/.env.json
