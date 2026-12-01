@@ -155,18 +155,18 @@ export const defaultContext = {
     route: '/occurrence/:key'
   },
   occurrenceEventSearch: {
-    url: ({ key, otherIds }) => `https://biocache.test.ala.org.au/occurrences/search?fq=eventHierarchy:${key}&fq=dataResourceUid:${otherIds?.datasetKey || ''}`,
+    url: ({ key, otherIds }) => `https://biocache.test.ala.org.au/occurrences/search?fq=eventHierarchy:${encodeURIComponent(key)}&fq=dataResourceUid:${otherIds?.datasetKey || ''}`,
     isHref: true,
     route: '/occurrences/search'
   },
   occurrenceDatasetSearch: {
-    url: ({ key }) => `https://biocache.test.ala.org.au/occurrences/search?fq=dataResourceUid:${key}`,
+    url: ({ key }) => `https://biocache.test.ala.org.au/occurrences/search?fq=dataResourceUid:${encodeURIComponent(key)}`,
     isHref: true,
     route: '/occurrences/search'
   },
   occurrenceLocationSearch: {
     url: ({ key, otherIds = {} }) => {
-      const filters = [`fq=locationID:${key}`];
+      const filters = [`fq=locationID:${encodeURIComponent(key)}`];
       if (otherIds.month) filters.push(`fq=month:${otherIds.month}`);
       if (otherIds.year) filters.push(`fq=year:${otherIds.year}`);
       return `https://biocache.test.ala.org.au/occurrences/search?${filters.join('&')}`;

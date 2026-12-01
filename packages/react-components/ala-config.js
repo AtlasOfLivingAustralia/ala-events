@@ -5,8 +5,6 @@ const config = {
     collectionsServer: "https://collections.test.ala.org.au",
 }
 
-export default config;
-
 // Production
 // const config = {
 //     baseUrl: 'https://events.ala.org.au/',

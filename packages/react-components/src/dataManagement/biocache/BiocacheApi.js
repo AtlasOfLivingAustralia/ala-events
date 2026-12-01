@@ -29,11 +29,15 @@ class BiocacheApi {
    *          }
    *      ]
    *   ]
+   * @param eventType - one of: Survey, Project, SiteVisit, Find, Deployment, Trigger, Event, Accession, SubSample, Treatment
    * @param eventID
    * @param datasetKey
    * @returns {Promise<{}|*>}
    */
   async collectTaxonomicCoverage({ eventType, datasetKey, eventID = undefined } = {} ) {
+    if (eventType && eventType.toLowerCase() === 'project' && eventID) {
+        return collectProjectTaxonomicCoverage(eventID, datasetKey);
+    }
     const facetsParam = TAXONOMIC_RANKS.map(rank => `facets=${encodeURIComponent(rank)}`).join('&');
     let url = `${this.baseUrl}/occurrences/facets?fq=dataResourceUid:${encodeURIComponent(datasetKey)}&${facetsParam}&pageSize=0&facet=on&flimit=-1`;
 
@@ -42,14 +46,13 @@ class BiocacheApi {
         case 'Survey':
           url = `${url}&fq=surveyID:${encodeURIComponent(eventID)}`;
           break;
-
-          case 'Deployment':
-        case 'Trigger':
-        case 'Event':
-          url = `${url}&fq=eventID:${encodeURIComponent(eventID)}`;
+        case 'Project':
+          url = `${url}&fq=projectID:${encodeURIComponent(eventID)}`;
           break;
-
+        // SiteVisit,Find,Deployment,Trigger,Event,Accession,SubSample are all confirmed as Event in biocache
+          // todo TBC: No data in biocache: Treatment
         default:
+          url = `${url}&fq=eventID:${encodeURIComponent(eventID)}`;
           break;
       }
     }
@@ -106,6 +109,18 @@ class BiocacheApi {
       return coverage;
     }, {});
   }
+}
+
+/**
+ * todo: There are no records of 'Project' eventType exists in Biocache.
+ * 
+ * @NotImplemented
+ * @param projectID
+ * @param datasetKey
+ * @returns {Promise<void>}
+ */
+async function collectProjectTaxonomicCoverage(projectID, datasetKey) {
+
 }
 
 export default BiocacheApi;
