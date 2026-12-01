@@ -59,6 +59,7 @@ export function Summary({
     let cancelled = false;
 
     if (typeof locationID !== 'undefined') {
+      setTaxonomicCoverage(null);
       biocacheApi.collectTaxonomicCoverageForLocationID({
         locationID,
         year,
