@@ -29,7 +29,7 @@ class BiocacheApi {
       filters.push({ key: 'dataResourceUid', value: datasetKey });
     }
 
-    if (eventType && eventID) {
+    if (eventID) {
       // todo : confirming no occurrences linked with Treatment
       switch (eventType) {
         case 'Survey':
@@ -49,6 +49,15 @@ class BiocacheApi {
     return this.fetchTaxonomicCoverage(filters);
   }
 
+  /**
+   * The method separated from the core method is only for the Site tab,
+   * since the site tab does not pass the event object, but locationID
+   * @param locationID
+   * @param year
+   * @param month
+   * @param datasetID
+   * @returns {Promise<{}|*>}
+   */
   async collectTaxonomicCoverageForLocationID({ locationID, year = undefined, month = undefined, datasetID = undefined } = {}) {
     const filters = [{ key: 'locationID', value: locationID }];
 
