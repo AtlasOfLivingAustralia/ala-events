@@ -31,9 +31,7 @@ export const QueryContext = () => <ApiContext.Provider value={client}>
   <HookExample />
 </ApiContext.Provider>
 
-QueryContext.story = {
-  name: 'Context + hook',
-};
+QueryContext.storyName = 'Context + hook';
 
 const HookExample = () => {
   const { data, loading, error } = useQuery(GET_DATASETS);

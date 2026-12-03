@@ -96,9 +96,7 @@ export const Example = () => <Router initialEntries={[`/collection/search`]}>
   </QueryParamProvider>
 </Router>
 
-Example.story = {
-  name: 'Collection search',
-};
+Example.storyName = 'Collection search';
 
 export const StandaloneExample = () => <Standalone siteConfig={{
   routes: {

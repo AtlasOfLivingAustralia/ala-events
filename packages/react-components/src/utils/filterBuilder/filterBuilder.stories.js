@@ -196,9 +196,7 @@ const ExampleNested = () => {
   </FilterState>
 }
 
-Example.story = {
-  name: 'Filter config',
-};
+Example.storyName = 'Filter config';
 
 export default {
   title: 'Utils/Filters from config',

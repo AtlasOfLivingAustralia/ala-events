@@ -23,7 +23,7 @@ function SitesTableSkeleton() {
           <div className="sidebar">
             <div className="sidebar-grid">
             {Array.from({ length: 40 }).map((_, index) => (
-                <ul>
+                <ul key={`sidebar-${index}`}>
                   <li style={{width: '70%'}}>
                     <Skeleton width="random" />
                   </li>
@@ -33,7 +33,7 @@ function SitesTableSkeleton() {
           </div>
           <div className="main-grid" style={{width: '65%'}}>
               {Array.from({ length: 40 }).map((_, index) => (
-                  <Skeleton width="100%" style={{ marginTop: '3px'}} />
+                  <Skeleton key={`main-${index}`} width="100%" style={{ marginTop: '3px'}} />
               ))}
           </div>
       </div>
@@ -212,7 +212,7 @@ export const SitesTable = ({ query, first, prev, next, size, from, data, total, 
         })}>
           <ResultsHeader loading={loading} total={data?.results?.temporal?.locationID?.cardinality}>
               <Switch checked={showMonth} style={{fontSize: 18, margin: 0, marginLeft: '20px', marginRight: '5px'}}
-                      onClick={() => toggleMonthYearDisplay()} />  Show months
+                      onChange={() => toggleMonthYearDisplay()} />  Show months
           </ResultsHeader>
           { loading &&
             <SitesTableSkeleton />
@@ -228,15 +228,15 @@ export const SitesTable = ({ query, first, prev, next, size, from, data, total, 
                       </div>
                       <div className="header">
                         <div className="header-grid">
-                          {years.map(obj => <ul>
-                            <li key={`y_${obj}`}>{obj}</li>
+                          {years.map(obj => <ul key={`y_${obj}`}>
+                            <li>{obj}</li>
                           </ul>)}
                         </div>
                       </div>
                       <div className="sidebar">
                         <div className="sidebar-grid">
-                          {siteData.map((obj, i) => <ul>
-                            <li key={`s_${i}`} onClick={() => {
+                          {siteData.map((obj, i) => <ul key={`s_${obj.key}_${i}`}>
+                            <li onClick={() => {
                               setSiteIDCallback({locationID: obj.key});
                             }}><span>{locationIDs.get(obj.key)}</span> {obj.key?.substring(0, 18)}
                             </li>
@@ -266,7 +266,8 @@ const SitesDataGrid = ({ siteMatrix, siteData, years, onCellClick, showMonth }) 
         <ul className="year-grid" key={`${site_idx}_${year_idx}`}>
           {   
             year_cell.map( (month_cell, month_idx) =>
-                <GridCell site_idx={site_idx}
+                <GridCell key={`${site_idx}_${year_idx}_${month_idx}`}
+                          site_idx={site_idx}
                           year_idx={year_idx}
                           month_idx={month_idx}
                           month_cell={month_cell}

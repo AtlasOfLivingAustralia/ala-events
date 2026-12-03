@@ -21,6 +21,11 @@ const Layout = ({
   Download,
   Sites,
   Surveys,
+  siteConfig,
+  staticContext,
+  history,
+  location,
+  match,
   tabs = ['DATASETS', 'SURVEYS', 'EVENTS', 'SITES', 'MAP', 'DOWNLOAD'],
   ...props
 }) => {

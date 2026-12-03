@@ -57,6 +57,4 @@ export const Example = () => {
   </Router>
 };
 
-Example.story = {
-  name: 'DataHeader',
-};
+Example.storyName = 'DataHeader';

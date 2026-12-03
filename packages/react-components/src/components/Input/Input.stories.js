@@ -12,6 +12,4 @@ export const Example = () => <DocsWrapper>
   <Input placeholder="Search"/>
 </DocsWrapper>;
 
-Example.story = {
-  name: 'Input',
-};
+Example.storyName = 'Input';

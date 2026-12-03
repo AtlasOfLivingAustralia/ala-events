@@ -271,6 +271,10 @@ function reduce(item) {
     eventTypeHierarchy:                 source.eventTypeHierarchy
   };
 
+  /**
+   * todo remove gbifClassification related fields
+   * @type {{key: *, gbifID: *, acceptedScientificName: string, acceptedTaxonKey: *, scientificName: string, class: *, classKey: any, collectionKey: *, crawlId: *, datasetKey: *, depth: *, depthAccuracy: *, distanceAboveSurface: *, distanceAboveSurfaceAccuracy: *, elevation: *, elevationAccuracy: *, family: string, familyKey: number, genericName: string, genus: string, genusKey: number, installationKey: *, institutionKey: *, issues, kingdom: string, kingdomKey: number, lastCrawled: *, lastParsed: *, order: string, orderKey: number, phylum: string, phylumKey: number, protocol: *, publishingCountry: any, publishingOrgKey: *, relativeOrganismQuantity: *, species: string, speciesKey: number, specificEpithet: string, subgenus: *, subgenusKey: *, taxonKey: number, taxonomicStatus: string, taxonRank: string, verbatimScientificName: string, media, facts, identifiers: *[], relations: *[], extensions: *, gbifClassification: *, datasetTitle: *, publisherTitle: *, parsedEventDate: *}}
+   */
   const gbifSpecific = {
     key:                                source.id,
     gbifID:                             source.gbifId,

@@ -166,7 +166,11 @@ const getRows = ({ tableConfig, labelMap, results = [], setActiveEventID, setAct
         if (!val && field.value.hideFalsy === true) {
           formattedVal = '';
         } else if (field.value.formatter) {
-          formattedVal = field.value.formatter(val, row, { filterContext: currentFilterContext });
+          const openInSideBar = () => {
+            setActiveEventID(row.eventID);
+            setActiveDatasetKey(row.datasetKey);
+          };
+          formattedVal = field.value.formatter(val, row, { filterContext: currentFilterContext, openInSideBar });
         } else if (field.value.labelHandle) {
           const Label = labelMap[field.value.labelHandle];
           formattedVal = Label ? <Label id={val} /> : val;

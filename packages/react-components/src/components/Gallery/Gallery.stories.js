@@ -51,9 +51,7 @@ export const Example = () => {
   </>
 };
 
-Example.story = {
-  name: 'Gallery',
-};
+Example.storyName = 'Gallery';
 
 export const SimpleExample = () => {
   const [items, setItems] = useState(mockData);
@@ -66,9 +64,7 @@ export const SimpleExample = () => {
   </>
 };
 
-SimpleExample.story = {
-  name: 'Plain gallery tiles',
-};
+SimpleExample.storyName = 'Plain gallery tiles';
 
 
 // // OPTIONS

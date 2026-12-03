@@ -21,9 +21,7 @@ export const Example = () => <DocsWrapper>
   <StyledProse source={readme}></StyledProse>
 </DocsWrapper>;
 
-Example.story = {
-  name: 'TextThumbnail',
-};
+Example.storyName = 'TextThumbnail';
 
 
 // // OPTIONS

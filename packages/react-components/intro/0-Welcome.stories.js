@@ -15,6 +15,4 @@ export default {
   component: Welcome,
 };
 
-Welcome.story = {
-  name: 'Welcome',
-};
+Welcome.storyName = 'Welcome';

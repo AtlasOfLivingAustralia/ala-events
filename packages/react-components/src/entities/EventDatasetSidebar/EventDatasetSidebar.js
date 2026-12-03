@@ -98,8 +98,9 @@ export function EventDatasetSidebar({
                           } else if (x.organizationName) {
                             contactName = x.organizationName;
                           }
+                          const contactKey = `${contactName || ''}-${x.electronicMailAddress?.[0] || ''}`;
                           return (
-                            <span>
+                            <span key={contactKey}>
                               {contactName}
                               {x.electronicMailAddress && x.electronicMailAddress[0] && (
                                 <>

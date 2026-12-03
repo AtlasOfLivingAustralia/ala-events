@@ -52,6 +52,4 @@ export const ModalExample = () => {
   </>
 };
 
-ModalExample.story = {
-  name: 'Popover',
-};
+ModalExample.storyName = 'Popover';

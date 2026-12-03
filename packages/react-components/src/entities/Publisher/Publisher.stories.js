@@ -43,9 +43,7 @@ export const Example = () => <Router initialEntries={[`/`]}>
   </QueryParamProvider>
 </Router>;
 
-Example.story = {
-  name: 'Publisher page',
-};
+Example.storyName = 'Publisher page';
 
 const siteConfig = {
   // locale: 'es',

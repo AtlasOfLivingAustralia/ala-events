@@ -15,9 +15,7 @@ export const Suggest = () => <>
   {/* <StyledProse source={readme}></StyledProse> */}
 </>;
 
-Suggest.story = {
-  name: 'Autocomplete',
-};
+Suggest.storyName = 'Autocomplete';
 
 
 // // OPTIONS

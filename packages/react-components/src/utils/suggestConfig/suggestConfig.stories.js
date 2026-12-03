@@ -17,9 +17,7 @@ const ExampleNested = () => {
   </>
 }
 
-Example.story = {
-  name: 'Suggest config',
-};
+Example.storyName = 'Suggest config';
 
 export default {
   title: 'Utils/SuggestConfig',

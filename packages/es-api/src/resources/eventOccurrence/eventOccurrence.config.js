@@ -641,10 +641,18 @@ const config =
         "defaultLowerBound": "lte"
       }
     },
+    /**
+     * @deprecated
+     * todo remove gbifClassification related
+     */
     "gbifClassification_classificationPath": {
       "type": "keyword",
       "field": "occurrence.gbifClassification.classificationPath"
     },
+    /**
+     * @deprecated
+     * todo remove gbifClassification related fields
+     */
     "family": {
       "type": "keyword",
       "field": "occurrence.gbifClassification.family",

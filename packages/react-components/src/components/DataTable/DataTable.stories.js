@@ -102,9 +102,7 @@ export const Demo = () => {
   </DataTable>
 }
 
-Demo.story = {
-  name: 'Data table',
-};
+Demo.storyName = 'Data table';
 
 
 // // OPTIONS

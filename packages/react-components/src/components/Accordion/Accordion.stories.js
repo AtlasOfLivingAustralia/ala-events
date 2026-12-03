@@ -25,9 +25,7 @@ export const Example = () => {
   </>
 };
 
-Example.story = {
-  name: 'Accordion',
-};
+Example.storyName = 'Accordion';
 
 
 // // OPTIONS

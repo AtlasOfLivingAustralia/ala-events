@@ -17,6 +17,4 @@ export const Example = () => <DocsWrapper>
   </Select>
 </DocsWrapper>;
 
-Example.story = {
-  name: 'Select',
-};
+Example.storyName = 'Select';

@@ -15,7 +15,7 @@ import { useFilterParams } from '../dataManagement/state/useFilterParams';
 // import { useQueryParams, StringParam, ArrayParam } from 'use-query-params';
 // import { filter2v1 } from '../dataManagement/filterAdapter';
 
-function Search({ config: customConfig = {}, predicateConfig, defaultFilterConfig, Table, pageLayout, layout, ...props },) {
+function Search({ config: customConfig = {}, predicateConfig, defaultFilterConfig, Table, pageLayout, layout, siteConfig, ...props },) {
   const theme = useContext(ThemeContext);
   const localeSettings = useContext(LocaleContext);
   const [filter, setFilter, updateParams] = useFilterParams({predicateConfig});

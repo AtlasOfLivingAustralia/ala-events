@@ -45,7 +45,7 @@ function getLocaleName(locale) {
   if (locale === 'en-pseudo') {
     return 'en-ZZ';
   } else if (locale === 'en-developer') {
-    return 'en-DK';
+    return 'en-GB';
   }
   return locale;
 }

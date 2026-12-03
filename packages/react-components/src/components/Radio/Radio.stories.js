@@ -14,9 +14,7 @@ export const Example = () => <>
   {/* <StyledProse source={readme}></StyledProse> */}
 </>;
 
-Example.story = {
-  name: 'Radio',
-};
+Example.storyName = 'Radio';
 
 
 // // OPTIONS

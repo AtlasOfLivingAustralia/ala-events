@@ -26,7 +26,7 @@ export function MeasurementSummary({ data }) {
 
     const getRows = () => {
         const rows = results.map(row => {
-            return <tr key={row}>
+            return <tr key={row.key}>
                 <Td >{row.key}</Td>
                 <Td >{ row.summary.join(" , ")}</Td>
             </tr>;
@@ -35,7 +35,7 @@ export function MeasurementSummary({ data }) {
     }
 
     return <>
-        <Group label="Measurements summary">
+        <Group label="eventDetails.measurementsSummary">
             <DataTable>
                 <TBody >
                     { getRows() }

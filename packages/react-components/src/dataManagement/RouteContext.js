@@ -1,7 +1,16 @@
 import React from 'react';
 const gbifOrg = 'https://www.gbif.org';
 
-// no matter if it is a plain a-tag link or a react-router link, we need to know how to contruct the url
+/** NOTES: In real deployments, RouteContext is used by StandaloneWrapper
+    For example, ala-demo.html supplies real ALA URLs, overriding the defaults:
+    routes.occurrenceDatasetSearch.url
+    routes.occurrenceEventSearch.url
+    routes.occurrenceLocationSearch.url
+   Therefore, hard-coded defaults are mostly fallbacks. \
+   Production code should rely on siteConfig.routes;
+   avoid calling server pages or route names as React server resources—RouteContext is entirely browser-side React configuration.
+**/
+// no matter if it is a plain a-tag link or a react-router link, we need to know how to construct the url
 // and we need to know how to construct the route
 // and finally we need to know if it is a react-router link or not
 export const defaultContext = {
@@ -144,6 +153,26 @@ export const defaultContext = {
     url: ({ key }) => `https://biocache-dev.ala.org.au/occurrences/${key}`,
     isHref: true,
     route: '/occurrence/:key'
+  },
+  occurrenceEventSearch: {
+    url: ({ key, otherIds }) => `https://biocache.test.ala.org.au/occurrences/search?fq=eventHierarchy:${encodeURIComponent(key)}&fq=dataResourceUid:${otherIds?.datasetKey || ''}`,
+    isHref: true,
+    route: '/occurrences/search'
+  },
+  occurrenceDatasetSearch: {
+    url: ({ key }) => `https://biocache.test.ala.org.au/occurrences/search?fq=dataResourceUid:${encodeURIComponent(key)}`,
+    isHref: true,
+    route: '/occurrences/search'
+  },
+  occurrenceLocationSearch: {
+    url: ({ key, otherIds = {} }) => {
+      const filters = [`fq=locationID:${encodeURIComponent(key)}`];
+      if (otherIds.month) filters.push(`fq=month:${otherIds.month}`);
+      if (otherIds.year) filters.push(`fq=year:${otherIds.year}`);
+      return `https://biocache.test.ala.org.au/occurrences/search?${filters.join('&')}`;
+    },
+    isHref: true,
+    route: '/occurrences/search'
   }
 };
 

@@ -29,9 +29,7 @@ export const WithOutState = () => {
   </>;
 }
 
-WithOutState.story = {
-  name: 'Without state',
-};
+WithOutState.storyName = 'Without state';
 
 export const WithState = () => {
   const rover = useRoverState();
@@ -60,6 +58,4 @@ export const WithState = () => {
   );
 }
 
-WithState.story = {
-  name: 'With state',
-};
+WithState.storyName = 'With state';
