@@ -6,94 +6,97 @@ class BiocacheApi {
     this.baseUrl = (baseUrl || env?.BIOCACHE_SERVICE_URL || 'https://biocache-ws.ala.org.au/ws').replace(/\/$/, '');
   }
 
+  async collectTaxonomicCoverageForEvent({ event } = {}) {
+    if (!event) return {};
+
+    if (event.eventType === 'SiteVisit' && event.locationID) {
+      return this.collectTaxonomicCoverageForLocationID({ locationID: event.locationID });
+    } else {
+      return this.collectTaxonomicCoverage({ eventType: event.eventType, eventID: event.eventID, datasetKey: event.datasetKey });
+    }
+  }
+
   /**
-   * Returns a promise that resolves to an object with taxonomic coverage for the given event and dataset,
-   * Formatted as:
-   *  [
-   *    "kingdom": [
-   *      {
-   *        "count": 1,
-   *         "key": "Animalia"
-   *       }
-   *     ],
-   *     "phylum": [
-   *        {
-   *          "count": 4,
-   *          "key": "Chordata"
-   *         }
-   *      ],
-   *      "order": [
-   *         {
-   *            "count": 3,
-   *            "key": "Diprotodontia"
-   *          }
-   *      ]
-   *   ]
    * @param eventType - one of: Survey, Project, SiteVisit, Find, Deployment, Trigger, Event, Accession, SubSample, Treatment
    * @param eventID
    * @param datasetKey
    * @returns {Promise<{}|*>}
    */
-  async collectTaxonomicCoverage({ eventType, datasetKey, eventID = undefined } = {} ) {
-    const facetsParam = TAXONOMIC_RANKS.map(rank => `facets=${encodeURIComponent(rank)}`).join('&');
-    let url = `${this.baseUrl}/occurrences/facets?fq=dataResourceUid:${encodeURIComponent(datasetKey)}&${facetsParam}&pageSize=0&facet=on&flimit=-1`;
+  async collectTaxonomicCoverage({ eventType, datasetKey, eventID = undefined } = {}) {
+    const filters = [];
 
-    if ( eventType && eventID) {
+    if (datasetKey) {
+      filters.push({ key: 'dataResourceUid', value: datasetKey });
+    }
+
+    if (eventType && eventID) {
+      // todo : confirming no occurrences linked with Treatment
       switch (eventType) {
         case 'Survey':
-          url = `${url}&fq=surveyID:${encodeURIComponent(eventID)}`;
+          filters.push({ key: 'surveyID', value: eventID });
           break;
         case 'Project':
-          url = `${url}&fq=eventHierarchy:${encodeURIComponent(eventID)}`;
+        case 'Deployment':
+          filters.push({ key: 'eventHierarchy', value: eventID });
           break;
-        case 'Treatment':
-             // todo: find the field name for treatment
-            //url = `${url}&fq=eventHierarchy:${encodeURIComponent(eventID)}`;
-            break;
         default:
-          // SiteVisit,Find,Deployment,Trigger,Event,Accession,SubSample are all confirmed as Event in biocache
-          url = `${url}&fq=eventID:${encodeURIComponent(eventID)}`;
+          // Find, Deployment, Trigger, Trial, Event, Accession, SubSample are confirmed as Event in Biocache.
+          filters.push({ key: 'eventID', value: eventID });
           break;
       }
     }
+
+    return this.fetchTaxonomicCoverage(filters);
+  }
+
+  async collectTaxonomicCoverageForLocationID({ locationID, year = undefined, month = undefined, datasetID = undefined } = {}) {
+    const filters = [{ key: 'locationID', value: locationID }];
+
+    if (year) filters.push({ key: 'year', value: year });
+    if (month) filters.push({ key: 'month', value: month });
+    if (datasetID) filters.push({ key: 'dataResourceUid', value: datasetID });
+
+    return this.fetchTaxonomicCoverage(filters);
+  }
+
+  /**
+      Returns a promise that resolves to an object with taxonomic coverage for the given event and dataset,
+      Formatted as:
+          [
+            "kingdom": [
+          {
+            "count": 1,
+            "key": "Animalia"
+          }
+          ],
+      "phylum": [
+        {
+          "count": 4,
+          "key": "Chordata"
+        }
+      ],
+      "order": [
+        {
+          "count": 3,
+          "key": "Diprotodontia"
+        }
+      ]
+    ]
+   **/
+  async fetchTaxonomicCoverage(filters = []) {
+    const facetsParam = TAXONOMIC_RANKS.map(rank => `facets=${encodeURIComponent(rank)}`).join('&');
+    const filterParam = filters
+      .filter(filter => filter?.key && filter?.value !== undefined && filter?.value !== null && filter?.value !== '')
+      .map(filter => `fq=${encodeURIComponent(filter.key)}:${encodeURIComponent(filter.value)}`)
+      .join('&');
+
+    const url = `${this.baseUrl}/occurrences/facets?${filterParam ? `${filterParam}&` : ''}${facetsParam}&pageSize=0&facet=on&flimit=-1`;
 
     const response = await fetch(url, { method: 'GET' });
     if (!response.ok) {
       throw new Error(`Biocache taxonomic coverage request failed: ${response.status}`);
     }
 
-    const payload = await response.json();
-    if (!Array.isArray(payload)) return {};
-
-    return payload.reduce((coverage, facet) => {
-      const rank = (facet.fieldName || facet.field || facet.name || '').toLowerCase();
-      if (!TAXONOMIC_RANKS.includes(rank)) return coverage;
-
-      const values = facet.fieldResult || facet.values || facet.results || [];
-      coverage[rank] = values.map(value => ({
-        key: value.label || value.key || value.name,
-        count: value.count ?? value.value ?? 0
-      })).filter(value => value.key);
-      return coverage;
-    }, {});
-  }
-
-  async collectTaxonomicCoverageForLocationID({ locationID, year=undefined, month=undefined, datasetID = undefined } = {} ) {
-    const facetsParam = TAXONOMIC_RANKS.map(rank => `facets=${encodeURIComponent(rank)}`).join('&');
-    let url = `${this.baseUrl}/occurrences/facets?fq=locationID:${locationID}&${facetsParam}&pageSize=0&facet=on&flimit=-1`;
-    if (year) {
-      url = `${url}&fq=year:${year}`;
-    }
-    if (month) {
-      url = `${url}&fq=month:${month}`;
-    }
-    if (datasetID) {
-      url = `${url}&fq=dataResourceUid:${datasetID}`;
-    }
-    const response = await fetch(url, { method: 'GET' });
-    if (!response.ok) {
-      throw new Error(`Biocache taxonomic coverage for location: ${locationID} request failed: ${response.status}`);
-    }
     const payload = await response.json();
     if (!Array.isArray(payload)) return {};
 

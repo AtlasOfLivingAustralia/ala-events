@@ -85,12 +85,7 @@ export function Summary({
     let cancelled = false;
 
     if (typeof event !== 'undefined' && typeof event.datasetKey !== 'undefined') {
-      const eventType = event.eventType?.concept || 'Event';
-      biocacheApi.collectTaxonomicCoverage({
-        eventType: eventType,
-        datasetKey: event.datasetKey,
-        eventID: event.eventID
-      })
+      biocacheApi.collectTaxonomicCoverageForEvent( {event})
         .then(coverage => {
           if (!cancelled) setTaxonomicCoverage(coverage);
         })
